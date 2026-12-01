@@ -1,0 +1,32 @@
+{
+  "name": "federated-release-board",
+  "private": true,
+  "packageManager": "pnpm@12.14.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "serve": "nx run-many -t serve",
+    "build": "nx run-many -t build",
+    "preview": "nx run-many -t preview",
+    "test": "nx run-many -t test",
+    "typecheck": "nx run-many -t typecheck"
+  },
+  "devDependencies": {
+    "@module-federation/enhanced": "^2.9.4",
+    "@rspack/cli": "^2.3.4",
+    "@rspack/core": "^2.3.4",
+    "@rspack/dev-server": "^2.2.3",
+    "@tailwindcss/webpack": "^4.3.5",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^24.19.4",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "jsdom": "^31.0.1",
+    "nx": "24.1.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2",
+    "zephyr-rspack-plugin": "^1.9.0"
+  }
+}

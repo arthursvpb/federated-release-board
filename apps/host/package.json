@@ -1,0 +1,25 @@
+{
+  "name": "host",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "rspack serve",
+    "build": "rspack build",
+    "preview": "rspack preview",
+    "deploy": "ZEPHYR=1 rspack build",
+    "test": "vitest run --environment jsdom",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "ui": "workspace:*"
+  },
+  "nx": {
+    "implicitDependencies": ["releases"]
+  },
+  "zephyr:dependencies": {
+    "releases": "releases@workspace:*"
+  }
+}

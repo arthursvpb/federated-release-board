@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 746" width="1280" height="746" font-family="'Avenir Next', 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>System design of the release board</title>
+<defs>
+  <marker id="ah" viewBox="0 0 14 14" refX="11" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M2 2L12 7L2 12Z" fill="#2F3550" stroke="#2F3550" stroke-width="1.6" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<rect width="1280" height="746" rx="34" fill="#FFFFFF"/>
+
+<!-- title -->
+<rect x="30" y="30" width="14" height="84" rx="7" fill="#3FBF7F"/>
+<text x="66" y="89" font-size="44" font-weight="800" fill="#1E2233" textLength="468" lengthAdjust="spacingAndGlyphs">The System Design of</text>
+<rect x="552" y="35" width="356" height="74" rx="37" fill="#3FBF7F"/>
+<text x="730" y="88" font-size="42" font-weight="800" fill="#FFFFFF" text-anchor="middle">Release board</text>
+
+<!-- zone 1: the monorepo, build time -->
+<rect x="30" y="146" width="310" height="494" rx="28" fill="#FFF5DC" stroke="#1E2233" stroke-width="3.4" stroke-dasharray="2 9" stroke-linecap="round"/>
+<g transform="translate(50 162) scale(0.8125)" stroke="#1E2233" stroke-width="3.58" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="54" height="46" rx="9" fill="#FFC857"/><path d="M16 25l9 7-9 7M31 41h15" fill="none"/></g>
+<text x="116" y="190" font-size="26" font-weight="800" fill="#1E2233">Nx monorepo</text>
+<text x="116" y="215" font-size="17" fill="#4B5268">build time</text>
+
+<rect x="50" y="246" width="270" height="80" rx="22" fill="#FFFFFF" stroke="#1E2233" stroke-width="3.4"/>
+<g transform="translate(64 264) scale(0.6875)" stroke="#1E2233" stroke-width="3.78" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="52" height="46" rx="9" fill="#FFFFFF"/><path d="M6 24v-6a9 9 0 0 1 9-9h34a9 9 0 0 1 9 9v6z" fill="#FFC857"/><path d="M17 36h30M17 46h18" fill="none"/></g>
+<text x="122" y="283" font-size="22" font-weight="800" fill="#1E2233">apps/host</text>
+<text x="122" y="308" font-size="17" fill="#4B5268">the shell</text>
+
+<rect x="50" y="384" width="270" height="76" rx="22" fill="#FFFFFF" stroke="#1E2233" stroke-width="3.4"/>
+<g transform="translate(64 400) scale(0.6875)" stroke="#1E2233" stroke-width="3.78" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9" width="50" height="46" rx="8" fill="#FFC857"/><path d="M17 23h20" fill="none"/><rect x="16" y="33" width="10" height="10" rx="2.5" fill="#FFFFFF"/><path d="M33 38h14" fill="none"/></g>
+<text x="122" y="419" font-size="22" font-weight="800" fill="#1E2233">libs/ui</text>
+<text x="122" y="443" font-size="17" fill="#4B5268">compiled into both</text>
+
+<rect x="50" y="518" width="270" height="80" rx="22" fill="#FFFFFF" stroke="#1E2233" stroke-width="3.4"/>
+<g transform="translate(64 536) scale(0.6875)" stroke="#1E2233" stroke-width="3.78" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="54" height="46" rx="8" fill="#FFFFFF"/><path d="M5 24v-7a8 8 0 0 1 8-8h38a8 8 0 0 1 8 8v7z" fill="#FFC857"/><path d="M5 39.5h54M24 24v31M41.5 24v31" fill="none"/></g>
+<text x="122" y="555" font-size="22" font-weight="800" fill="#1E2233">apps/releases</text>
+<text x="122" y="580" font-size="17" fill="#4B5268">the remote</text>
+
+<path d="M185 384 L185 331" fill="none" stroke="#2F3550" stroke-width="3.4" marker-end="url(#ah)"/>
+<path d="M185 460 L185 513" fill="none" stroke="#2F3550" stroke-width="3.4" marker-end="url(#ah)"/>
+
+<!-- zone 2: Zephyr Cloud, deploy time -->
+<rect x="440" y="146" width="310" height="494" rx="28" fill="#EFE9FF" stroke="#1E2233" stroke-width="3.4" stroke-dasharray="2 9" stroke-linecap="round"/>
+<g transform="translate(460 162) scale(0.8125)" stroke="#1E2233" stroke-width="3.58" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15v34c0 6 10 10 23 10s23-4 23-10V15z" fill="#BBA4FF"/><path d="M9 32c0 6 10 10 23 10s23-4 23-10" fill="none"/><ellipse cx="32" cy="15" rx="23" ry="9" fill="#FFFFFF"/></g>
+<text x="526" y="190" font-size="26" font-weight="800" fill="#1E2233">Zephyr Cloud</text>
+<text x="526" y="215" font-size="17" fill="#4B5268">deploy time</text>
+
+<rect x="460" y="246" width="270" height="80" rx="22" fill="#FFFFFF" stroke="#1E2233" stroke-width="3.4"/>
+<circle cx="492" cy="276" r="17" fill="#BDF26A" stroke="#1E2233" stroke-width="3"/>
+<text x="492" y="282.5" font-size="19" font-weight="800" fill="#1E2233" text-anchor="middle">2</text>
+<text x="520" y="284" font-size="22" font-weight="800" fill="#1E2233">host</text>
+<text x="476" y="310" font-size="17" fill="#4B5268">a version with its own URL</text>
+
+<rect x="460" y="518" width="270" height="80" rx="22" fill="#FFFFFF" stroke="#1E2233" stroke-width="3.4"/>
+<circle cx="492" cy="548" r="17" fill="#BDF26A" stroke="#1E2233" stroke-width="3"/>
+<text x="492" y="554.5" font-size="19" font-weight="800" fill="#1E2233" text-anchor="middle">1</text>
+<text x="520" y="556" font-size="22" font-weight="800" fill="#1E2233">releases</text>
+<text x="476" y="582" font-size="17" fill="#4B5268">a version with its own URL</text>
+
+<path d="M500 518 L500 331" fill="none" stroke="#2F3550" stroke-width="3.4" marker-end="url(#ah)"/>
+<path d="M500 518 L500 331" fill="none" stroke="#A9E34B" stroke-width="3.8" stroke-dasharray="0 65.5 44 227"/>
+<text x="522" y="416" font-size="17" font-weight="500" fill="#1E2233">the remote's URL goes</text>
+<text x="522" y="440" font-size="17" font-weight="500" fill="#1E2233">into the host build</text>
+
+<!-- zone 3: the browser, runtime -->
+<rect x="910" y="146" width="340" height="494" rx="28" fill="#EEF4FF" stroke="#1E2233" stroke-width="3.4" stroke-dasharray="2 9" stroke-linecap="round"/>
+<g transform="translate(930 162) scale(0.8125)" stroke="#1E2233" stroke-width="3.58" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="52" height="46" rx="9" fill="#FFFFFF"/><path d="M6 24v-6a9 9 0 0 1 9-9h34a9 9 0 0 1 9 9v6z" fill="#86A8FF"/><path d="M17 36h30M17 46h18" fill="none"/></g>
+<text x="996" y="190" font-size="26" font-weight="800" fill="#1E2233">Browser</text>
+<text x="996" y="215" font-size="17" fill="#4B5268">runtime</text>
+
+<rect x="930" y="246" width="300" height="372" rx="26" fill="#FFFFFF" stroke="#1E2233" stroke-width="3.4"/>
+<circle cx="962" cy="276" r="17" fill="#BDF26A" stroke="#1E2233" stroke-width="3"/>
+<text x="962" y="282.5" font-size="19" font-weight="800" fill="#1E2233" text-anchor="middle">3</text>
+<text x="990" y="284" font-size="22" font-weight="800" fill="#1E2233">host</text>
+<text x="946" y="310" font-size="17" fill="#4B5268">the shell page</text>
+
+<rect x="950" y="384" width="260" height="76" rx="20" fill="#E3ECFF" stroke="#1E2233" stroke-width="3"/>
+<text x="1080" y="417" font-size="20" font-weight="700" fill="#1E2233" text-anchor="middle">react + react-dom</text>
+<text x="1080" y="442" font-size="17" fill="#4B5268" text-anchor="middle">one shared copy</text>
+
+<rect x="950" y="518" width="260" height="80" rx="20" fill="#FFEBDD" stroke="#1E2233" stroke-width="3.4"/>
+<circle cx="982" cy="548" r="17" fill="#BDF26A" stroke="#1E2233" stroke-width="3"/>
+<text x="982" y="554.5" font-size="19" font-weight="800" fill="#1E2233" text-anchor="middle">4</text>
+<text x="1010" y="556" font-size="22" font-weight="800" fill="#1E2233">ReleaseList</text>
+<text x="966" y="582" font-size="17" fill="#4B5268">loaded at runtime</text>
+
+<!-- deploys: the monorepo to Zephyr -->
+<path d="M322 286 L455 286" fill="none" stroke="#2F3550" stroke-width="3.4" marker-end="url(#ah)"/>
+<path d="M322 286 L455 286" fill="none" stroke="#A9E34B" stroke-width="3.8" stroke-dasharray="0 38.5 44 173"/>
+<text x="390" y="272" font-size="17" font-weight="500" fill="#1E2233" text-anchor="middle">deploy</text>
+<path d="M322 558 L455 558" fill="none" stroke="#2F3550" stroke-width="3.4" marker-end="url(#ah)"/>
+<path d="M322 558 L455 558" fill="none" stroke="#A9E34B" stroke-width="3.8" stroke-dasharray="0 38.5 44 173"/>
+<text x="390" y="544" font-size="17" font-weight="500" fill="#1E2233" text-anchor="middle">deploy</text>
+
+<!-- runtime: Zephyr to the browser -->
+<path d="M732 286 L925 286" fill="none" stroke="#2F3550" stroke-width="3.4" marker-end="url(#ah)"/>
+<path d="M732 286 L925 286" fill="none" stroke="#A9E34B" stroke-width="3.8" stroke-dasharray="0 68.5 44 233"/>
+<text x="830" y="272" font-size="17" font-weight="500" fill="#1E2233" text-anchor="middle">serves the page</text>
+<path d="M732 558 L945 558" fill="none" stroke="#2F3550" stroke-width="3.4" marker-end="url(#ah)"/>
+<path d="M732 558 L945 558" fill="none" stroke="#A9E34B" stroke-width="3.8" stroke-dasharray="0 78.5 44 253"/>
+<text x="830" y="544" font-size="17" font-weight="500" fill="#1E2233" text-anchor="middle">remoteEntry.js</text>
+
+<!-- local development -->
+<rect x="30" y="666" width="1220" height="52" rx="20" fill="#F6F7FA" stroke="#1E2233" stroke-width="3"/>
+<g transform="translate(48 675) scale(0.5313)" stroke="#1E2233" stroke-width="4.89" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="12" width="44" height="30" rx="5" fill="#FFE45E"/><path d="M4 46h56l-5 8H9z" fill="#FFFFFF"/></g>
+<text x="96" y="698" font-size="17" font-weight="500" fill="#1E2233">Local development, no Zephyr: the host on localhost:4302 loads remoteEntry.js from localhost:4301.</text>
+</svg>
