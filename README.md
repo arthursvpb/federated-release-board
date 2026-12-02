@@ -1,6 +1,6 @@
 <div align="center">
   <h1>Federated Release Board</h1>
-  <p><strong>A release board made of two React apps that build and deploy on their own and meet in the browser through Module Federation.</strong><br>The host is the page, the release list inside it is a remote app, and Zephyr Cloud deploys both and decides which remote version the host loads.</p>
+  <p><strong>A release board made of two React apps that build and deploy on their own and meet in the browser through Module Federation.</strong> The host is the page, the release list inside it is a remote app, and Zephyr Cloud deploys both and decides which remote version the host loads.</p>
 
 [How the pieces fit](#how-the-pieces-fit) · [Run it locally](#run-it-locally) · [Deploy with Zephyr](#deploy-with-zephyr) · [Technologies](#technologies) · [License](#license)
 
@@ -46,22 +46,39 @@ To see the failure handling, run the apps in two terminals, `pnpm nx serve relea
 
 ## Deploy with Zephyr
 
-**Plain `build` and `serve` never load Zephyr.** Each app has a `deploy` script, `ZEPHYR=1 rspack build`. When `ZEPHYR` is `1`, the Rspack config loads `zephyr-rspack-plugin` and wraps itself with `withZephyr()`. That build uploads the output to Zephyr Cloud and creates an immutable version with its own URL.
+Only the `deploy` scripts load Zephyr. They upload each build as a new version, and Zephyr points the host at the remote's URL.
 
-For the host, Zephyr reads `zephyr:dependencies` in `apps/host/package.json`. The key `releases` matches the remote's name in the Module Federation config. The value `releases@workspace:*` asks for the latest `releases` version built from the same branch, by the same user, in the same CI context. Zephyr then replaces `http://localhost:4301/remoteEntry.js` in the host build with a Zephyr URL for that remote.
+> [!TIP]
+> Using a coding agent? Run `npx skills add ZephyrCloudIO/skills` in your clone to install [Zephyr Skills](https://github.com/ZephyrCloudIO/skills). They are not in the docs yet: [zephyr-documentation#295](https://github.com/ZephyrCloudIO/zephyr-documentation/issues/295), [PR #296](https://github.com/ZephyrCloudIO/zephyr-documentation/pull/296).
 
-Zephyr needs the remote deployed before the host. Nx handles that: `deploy` depends on `^deploy`, and the host has an implicit dependency on `releases`.
+1. Create an account at [app.zephyr-cloud.io](https://app.zephyr-cloud.io). Fork this repo on GitHub and clone your fork: Zephyr names the project after its `origin`.
 
-Steps to do:
+2. Deploy the remote. The first run asks you to log in.
 
-1. Create a Zephyr account at https://app.zephyr-cloud.io.
-2. Create a GitHub repository, add it as `origin`, commit and push. Zephyr names the project after the repository and reads the branch and commit.
-3. Deploy the remote: `pnpm nx run releases:deploy`. The first Zephyr build prints a login link and waits for Enter. The terminal prints the remote's URL.
-4. Deploy the host: `pnpm nx run host:deploy --excludeTaskDependencies`. The terminal prints the host's URL. Open it.
-5. Ship a new remote version: change `apps/releases`, bump its `version`, commit, then `pnpm nx run releases:deploy`. Reload the host URL.
-6. Roll back the remote in the Zephyr dashboard and reload the host URL.
+   ```sh
+   pnpm nx run releases:deploy
+   ```
 
-`pnpm nx run host:deploy` without the flag deploys the remote and then the host in one command.
+   The scripts set `ZE_FAIL_BUILD=true`, so the deploy fails when the upload fails. Without it, a local build ends green ([zephyr-packages#688](https://github.com/ZephyrCloudIO/zephyr-packages/issues/688)).
+
+3. Deploy the host and open the URL it prints.
+
+   ```sh
+   pnpm nx run host:deploy --excludeTaskDependencies
+   ```
+
+4. Ship a new remote version: change `apps/releases`, bump its `version`, then deploy it and reload the host.
+
+   ```sh
+   pnpm nx run releases:deploy
+   ```
+
+5. Roll back in the dashboard: `releases` → DevOps → Redeployment, Redeploy the older version. Reload the host.
+
+> [!TIP]
+> The host loads whatever version the remote's tag points to. Steps 4 and 5 showed up in the host in under 5 seconds here, without a host rebuild.
+
+Live host: https://contato-2-host-federated-release-board-arthursvpb-8ff11e2c3-ze.zephyrcloud.app/
 
 ## Technologies
 
