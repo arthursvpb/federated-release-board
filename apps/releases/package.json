@@ -7,7 +7,7 @@
     "serve": "rspack serve",
     "build": "rspack build",
     "preview": "rspack preview",
-    "deploy": "ZEPHYR=1 rspack build",
+    "deploy": "ZEPHYR=1 ZE_FAIL_BUILD=true rspack build",
     "test": "vitest run --environment jsdom",
     "typecheck": "tsc --noEmit"
   },
